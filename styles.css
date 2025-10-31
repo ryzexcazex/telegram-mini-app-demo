@@ -1,0 +1,129 @@
+/* پایه استایل iOS-like: فونت نرم، رنگ‌های روشن/تاریک، بلوری glassmorphism */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec); /* گرادیانت نرم مثل iOS */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1); /* شفافیت شیشه‌ای */
+    backdrop-filter: blur(20px); /* افکت بلوری اصلی (glassmorphism) */
+    -webkit-backdrop-filter: blur(20px); /* برای سافاری/iOS */
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    font-weight: 600;
+    color: #007aff; /* رنگ آبی iOS */
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    color: #007aff;
+    cursor: pointer;
+    transition: all 0.3s ease; /* انیمیشن نرم برای hover و click */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+button:hover {
+    transform: scale(1.05); /* زوم نرم */
+    background: rgba(255, 255, 255, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.section {
+    margin-top: 20px;
+    animation: slideIn 0.4s ease-out; /* انیمیشن ورود نرم */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.8);
+    transition: border 0.3s ease;
+}
+
+input:focus {
+    border: 1px solid #007aff;
+    outline: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+li:hover {
+    transform: translateX(5px); /* حرکت نرم */
+}
+
+.hidden {
+    display: none;
+}
+
+/* انیمیشن‌های keyframe برای نرم‌تر شدن */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* تطبیق با تم تلگرام (dark/light) */
+:root {
+    --tg-theme-bg-color: #ffffff;
+    --tg-theme-text-color: #000000;
+    /* می‌تونی از Telegram.WebApp.themeParams استفاده کنی برای داینامیک کردن */
+}

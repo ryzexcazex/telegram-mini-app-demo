@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Mini App Demo</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>مینی اپ سفارشات</h1>
+        </header>
+        <nav>
+            <button onclick="showSection('buy')">ثبت سفارش خرید</button>
+            <button onclick="showSection('sell')">ثبت سفارش فروش</button>
+            <button onclick="showSection('admin')">پنل ادمین</button>
+        </nav>
+        <section id="buy" class="section hidden">
+            <h2>ثبت سفارش خرید</h2>
+            <form onsubmit="submitOrder('buy'); return false;">
+                <input type="text" placeholder="نام محصول" required>
+                <input type="number" placeholder="تعداد" required>
+                <input type="number" placeholder="قیمت (تومان)" required>
+                <button type="submit">ثبت</button>
+            </form>
+        </section>
+        <section id="sell" class="section hidden">
+            <h2>ثبت سفارش فروش</h2>
+            <form onsubmit="submitOrder('sell'); return false;">
+                <input type="text" placeholder="نام محصول" required>
+                <input type="number" placeholder="تعداد" required>
+                <input type="number" placeholder="قیمت (تومان)" required>
+                <button type="submit">ثبت</button>
+            </form>
+        </section>
+        <section id="admin" class="section hidden">
+            <h2>پنل ادمین</h2>
+            <ul id="orders-list"></ul>
+            <button onclick="clearOrders()">پاک کردن همه سفارشات</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
